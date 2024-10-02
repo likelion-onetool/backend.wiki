@@ -1,6 +1,4 @@
-#목차
-
-***
+# 목차
 
 ## 1. Git Flow 및 Pull Request
 [바로가기](https://github.com/likelion-onetool/backend/wiki/Git-Flow-%EB%B0%8F-Pull-Request)
