@@ -18,6 +18,6 @@
 
 <br/>
 
-## 데이터베이스
+## 📊 데이터베이스
 ### Redis 설계 및 사용법
  [바로가기](https://github.com/likelion-onetool/backend/wiki/Redis-%EC%84%A4%EA%B3%84-%EB%B0%8F-%EC%82%AC%EC%9A%A9%EB%B2%95)
