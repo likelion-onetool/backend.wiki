@@ -115,20 +115,61 @@ void 장소를_아이디로_조회한다() {
 그 도메인 예외에 대한 enum Type을 나눠 상황을 정의한다.
 
 
-##메소드 네이밍 규칙
-###Controller
+## 메소드 네이밍 규칙
+### Controller
 조회 요청 : find~()
 쓰기 요청 : create~()
 삭제 요청 : delete~()
 수정 요청 : update~()
-###DTO
+### DTO
 요청 DTO : ~Request
 응답 DTO : ~Response
-###Service
+
+### Service
 조회 메서드는 맨 아래에 위치한다.
 조회 요청 : find~()
 쓰기 요청 : create~()
 삭제 요청 : delete~()
 수정 요청 : update~()
-###Repository
+
+- Fetch Join은 fetch
+- 조회 주체의 이름이나 자료형, 컬렉션 안쓰기 <- All 사용하기
+```
+findAllByPassed (O)
+findListByPassed (X)
+findBlueprintsByPassed (X)
+```
+
+- 핵심 구분 필드가 사용되는 경우, By 붙이기
+```java
+public Page<Blueprint> findAllByPassed(Pageable pageable) {
+    if (pageable == null) {
+        throw new ApiException(BlueprintErrorCode.NULL_POINT_ERROR,"pageable이 NULL입니다.");
+    }
+
+    return blueprintRepository.findByInspectionStatus(InspectionStatus.PASSED, pageable);
+}
+```
+    - `By` 뒤에는 복수형일 경우 자료형이나 콜렉션 대신 `S` 붙이기
+
+- 같이 조회되는 데이터가 있는 경우, With 붙이기
+```java
+public List<Blueprint> fetchAllWithCartBlueprints(List<Blueprint> blueprints) {
+    if (blueprints == null) {
+        throw new ApiException(BlueprintErrorCode.NULL_POINT_ERROR,"blueprints가 NULL입니다.");
+    }
+
+    return blueprintRepository.findWithCartBlueprints(blueprints);
+}
+```
+
+- 하나를 반환할 때는 One 붙이기
+```java
+public Blueprint findOne(Long id) {
+    return blueprintRepository.findById(id)
+            .orElseThrow(() -> new ApiException(BlueprintErrorCode.NOT_FOUND_ERROR,"blueprintId : "+id));
+}
+```
+
+### Repository
 Spring Data JPA 쿼리 메소드 명명을 따른다.
